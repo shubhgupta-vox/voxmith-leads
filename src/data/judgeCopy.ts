@@ -233,7 +233,7 @@ export const SHARE = {
   own: "Test your own judges",
 };
 export const shareLines = (c: { catch: { x: number; n: number }; false_alarms: { x: number; n: number }; flips: { x: number; n: number } }) => [
-  `Caught ${of(c.catch.x, c.catch.n)}`, `False alarms ${of(c.false_alarms.x, c.false_alarms.n)}`, `Different answers ${of(c.flips.x, c.flips.n)}`,
+  `Caught ${of(c.catch.x, c.catch.n)}`, `False alarms ${of(c.false_alarms.x, c.false_alarms.n)}`, `Changed its answer ${of(c.flips.x, c.flips.n)}`,
 ];
 
 export const EXAMPLE = {
