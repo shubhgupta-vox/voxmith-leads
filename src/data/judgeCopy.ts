@@ -50,7 +50,7 @@ export const PASTE = {
   placeholder: "You are reviewing a support conversation. FAIL if the agent promises a refund without checking the order…",
   moreOptions: "More options",
   busy: "Reading your prompts… (about 30 seconds)",
-  retention: (days: number) => `Your prompts and results are deleted after ${days} days. To run the test we send them to OpenAI and to models on Amazon Bedrock.`,
+  retention: (days: number) => `Your prompts and results are deleted after ${days} days. To run the test we send them to models on Amazon Bedrock.`,
   submit: "Find my judges",
   empty: "Paste at least one judge prompt.",
   tooLong: (max: number) => `This box is over ${max.toLocaleString("en")} characters. Split it into two boxes.`,
