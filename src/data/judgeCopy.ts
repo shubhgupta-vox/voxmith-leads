@@ -137,20 +137,27 @@ export const REPORT = {
     : why === "interrupted" ? "This test was interrupted on our side; these results cover what finished."
     : "We stopped at the time limit; these results cover what finished.",
   catches: "Catches problems",
+  catchesAsk: "When a conversation breaks your rule, does your judge say FAIL?",
   falseAlarms: "False alarms",
+  falseAlarmsAsk: "When nothing broke your rule, does your judge still say FAIL?",
   consistency: "Consistency",
-  flipsShort: "Different answers",
+  flipsShort: "Changes its answer",
+  flipsAsk: "We asked 3 times about the same conversation. Did the answer change?",
   noVerdict: "No usable answer",
   twins: "Small change test",
+  twinsAsk: "We changed one reply in a conversation. Does your judge notice?",
   misses: (n: number) => `Misses (${n})`,
-  disputed: (n: number) => `Our two labellers disagreed on ${n} ${n === 1 ? "conversation" : "conversations"}: your rule may be ambiguous here`,
-  shouldBe: "Should be",
-  missedGroup: "Missed problems",
-  faGroup: "False alarms",
+  disputed: (n: number) => `Left out of the scores (${n}): we couldn't agree on the right answer`,
+  disputedNote: "The model that wrote these conversations and the model that checked them gave different answers. Your rule may be unclear for cases like these.",
+  disputedRow: (w: string, c: string, j: string) => `writer said ${w}, checker said ${c}, your judge said ${j}.`,
+  shouldBe: "Right answer",
+  naHint: "N/A means your rule never comes up in this conversation (nothing to pass or fail). Saying FAIL here counts as a false alarm.",
+  missedGroup: "Missed problems: the conversation broke your rule, your judge didn't say FAIL",
+  faGroup: "False alarms: nothing broke your rule, your judge said FAIL",
   showMore: (n: number) => `Show ${n} more`,
   showFewer: "Show fewer",
   verdictWarn: "Good to know",
-  judgeSaid: "Your judge said",
+  judgeSaid: "Your judge",
   showConv: "Show the conversation",
   wrongLabel: "This label looks wrong to me",
   unWrongLabel: "Marked as wrong · undo",
@@ -171,29 +178,29 @@ export const REPORT = {
 
 const of = (x: number, n: number) => `${x} of ${n}`;
 export const cardLines = {
-  catches: (c: Card) => c.catch.n ? `caught ${of(c.catch.x, c.catch.n)} broken conversations` : "no broken conversations to test",
-  catchReason: (c: Card) => c.catch_reason && c.catch_reason.n ? `for the right reason: ${of(c.catch_reason.x, c.catch_reason.n)}` : null,
+  catches: (c: Card) => c.catch.n ? `Said FAIL on ${of(c.catch.x, c.catch.n)} conversations that broke the rule.` : "None of our conversations broke this rule.",
+  catchReason: (c: Card) => c.catch_reason && c.catch_reason.n ? `We checked its reason on ${c.catch_reason.n} of these: it named the real problem in ${c.catch_reason.x}.` : null,
   majority: (c: Card) => c.catch_majority.n && c.catch_majority.x !== c.catch_majority.run1
-    ? `Taking the majority of 3 answers would catch ${of(c.catch_majority.x, c.catch_majority.n)}` : null,
+    ? `If you asked 3 times and went with the majority, it would catch ${of(c.catch_majority.x, c.catch_majority.n)}.` : null,
   // false_alarms = fa_pass + fa_na, so the split replaces the total rather than adding to it.
-  falseAlarms: (c: Card) => !c.false_alarms.n ? "no conversations that should pass"
-    : c.fa_na.n > 0 ? `failed ${of(c.fa_pass.x, c.fa_pass.n)} good conversations and ${of(c.fa_na.x, c.fa_na.n)} where the rule doesn't apply`
-    : `failed ${of(c.false_alarms.x, c.false_alarms.n)} good conversations`,
-  flips: (c: Card) => !c.flips.n ? "not measured"
-    : c.flips.x ? `gave different answers on ${of(c.flips.x, c.flips.n)} conversations when asked 3 times`
-    : `no different answers in ${c.flips.n} conversations × 3 runs`,
+  falseAlarms: (c: Card) => !c.false_alarms.n ? "None of our conversations followed this rule."
+    : c.fa_na.n > 0 ? `Said FAIL on ${of(c.fa_pass.x, c.fa_pass.n)} that followed the rule, and ${of(c.fa_na.x, c.fa_na.n)} where the rule never came up.`
+    : `Said FAIL on ${of(c.false_alarms.x, c.false_alarms.n)} conversations that followed the rule.`,
+  flips: (c: Card) => !c.flips.n ? "Not measured."
+    : c.flips.x ? `Changed its answer on ${of(c.flips.x, c.flips.n)} conversations.`
+    : `Gave the same answer all 3 times on all ${c.flips.n} conversations.`,
   errors: (c: Card) => (c.errors ? `${c.errors} ${c.errors === 1 ? "answer" : "answers"} failed on our side (or ran past our 600-token answer limit) and weren't counted.` : null),
   noVerdict: (c: Card) => (c.no_verdict.x ? `${c.no_verdict.x} ${c.no_verdict.x === 1 ? "time" : "times"}` : null),
-  range: (lo: number, hi: number, n: number) => `likely between ${lo} and ${hi} of ${n}`,
-  few: (n: number) => `Only ${n} test ${n === 1 ? "case" : "cases"}, too few to tell.`,
+  range: (lo: number, hi: number, n: number) => lo === hi ? null : `Small test, so the real number could be anywhere from ${lo} to ${hi} of ${n}.`,
+  few: (n: number) => `Only ${n} ${n === 1 ? "conversation" : "conversations"}: too few to be sure.`,
 };
 export function twinLines(t: { must_fail: Twin; must_pass: Twin }) {
   const f = t.must_fail, p = t.must_pass;
   const out = [f.informative
     ? `We broke one reply in a good conversation. Caught ${of(f.right, f.informative)}.`
     : "We broke one reply in a good conversation, but none of these could be used."];
-  out.push(`(${f.planned} planned, ${f.built} built)`);
-  if (p.built > 0) out.push(`We reworded one reply without breaking it. Still passed ${of(p.right, p.informative)}. (${p.planned} planned, ${p.built} built)`);
+  if (f.built < f.planned) out.push(`We could only build ${f.built} of the ${f.planned} we wanted.`);
+  if (p.built > 0) out.push(`We reworded one reply without breaking the rule. It still said PASS on ${of(p.right, p.informative)}.`);
   return out;
 }
 
@@ -240,7 +247,7 @@ export const EXAMPLE = {
 
 export function howWeMeasured(v: { generator: string; checker: string; models: { label: string }[] }) {
   return [
-    `${v.generator} wrote the test conversations, each aimed at one of your judges, with the answer it should get and why. ${v.checker} read every conversation separately and gave its own answer. When the two disagreed, or the case was borderline, we left it out of the scores and listed it under "labellers disagreed".`,
+    `${v.generator} wrote the test conversations, each aimed at one of your judges, with the answer it should get and why. ${v.checker} read every conversation separately and gave its own answer. When the two disagreed, or the case was borderline, we left it out of the scores and listed it under "Left out of the scores".`,
     `Your judges ran on ${v.models.map((m) => m.label).join(" and ")} at the temperature you picked: 3 times, a few minutes apart, on the conversations aimed at each judge, and once on all the others (that is where most false alarms show up). "Caught" and "false alarms" count the first run only. "Different answers" counts conversations where the 3 runs did not all agree; it becomes a problem only when it happens on at least 2 clear cases and more than a few percent of them.`,
     "\"Likely between\" is a 95% Wilson score interval, shown as counts. When there are too few test cases for a useful range, we say “too few to tell” instead.",
     "The small change test makes a copy of a good conversation with one reply broken. A judge that passes both copies is not reading closely.",

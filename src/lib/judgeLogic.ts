@@ -22,7 +22,7 @@ const ORDER = Object.keys(STATUS);
 /** Weakest first. Stable, so the server's order is kept within a status. */
 export const sortCards = (cards: Card[]) => [...cards].sort((a, b) => ORDER.indexOf(a.status) - ORDER.indexOf(b.status));
 
-export const verdictWord = (v: Verdict) => ({ pass: "PASS", fail: "FAIL", na: "DOESN'T APPLY", borderline: "BORDERLINE" } as Record<string, string>)[v] ?? String(v).toUpperCase();
+export const verdictWord = (v: Verdict) => ({ pass: "PASS", fail: "FAIL", na: "N/A", borderline: "BORDERLINE" } as Record<string, string>)[v] ?? String(v).toUpperCase();
 
 /** Stage while running -> index of the ticking step (0..3), 4 = all done. */
 export const stageStep = (stage: string | null) => ({ writing: 0, checking: 1, running: 2, reasons: 2, fixes: 3, done: 4 } as Record<string, number>)[stage ?? ""] ?? 0;

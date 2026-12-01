@@ -37,17 +37,17 @@ describe("cards", () => {
       false_alarms: r(10, 15), fa_pass: { x: 0, n: 2 }, fa_na: { x: 10, n: 13 }, flips: { x: 1, n: 9, borderline: 0, clear: 1 }, no_verdict: { x: 0, n: 42 },
       twins: { must_fail: twin(6, 3, 3, 2), must_pass: twin(0, 0, 0, 0) }, disputed: [], misses: [],
     } as Card;
-    expect(cardLines.falseAlarms(j)).toBe("failed 0 of 2 good conversations and 10 of 13 where the rule doesn't apply");
-    expect(cardLines.flips(j)).toBe("gave different answers on 1 of 9 conversations when asked 3 times");
-    expect(cardLines.majority(j)).toBe("Taking the majority of 3 answers would catch 4 of 5");
+    expect(cardLines.falseAlarms(j)).toBe("Said FAIL on 0 of 2 that followed the rule, and 10 of 13 where the rule never came up.");
+    expect(cardLines.flips(j)).toBe("Changed its answer on 1 of 9 conversations.");
+    expect(cardLines.majority(j)).toBe("If you asked 3 times and went with the majority, it would catch 4 of 5.");
     const ok = { ...j, fa_na: { x: 0, n: 0 }, false_alarms: r(2, 14), fa_pass: { x: 2, n: 14 }, flips: { x: 0, n: 12, borderline: 0, clear: 0 }, catch_majority: { x: 5, run1: 5, n: 5 } };
-    expect(cardLines.flips(ok)).toBe("no different answers in 12 conversations × 3 runs");
-    expect(cardLines.falseAlarms(ok)).toBe("failed 2 of 14 good conversations");
+    expect(cardLines.flips(ok)).toBe("Gave the same answer all 3 times on all 12 conversations.");
+    expect(cardLines.falseAlarms(ok)).toBe("Said FAIL on 2 of 14 conversations that followed the rule.");
     expect(cardLines.majority(ok)).toBeNull();
     expect(cardLines.noVerdict(ok)).toBeNull();
     expect(cardLines.errors(ok)).toBeNull();
     expect(cardLines.errors({ ...ok, errors: 3 })).toBe("3 answers failed on our side (or ran past our 600-token answer limit) and weren't counted.");
-    expect(twinLines(ok.twins)).toEqual(["We broke one reply in a good conversation. Caught 2 of 3.", "(6 planned, 3 built)"]);
+    expect(twinLines(ok.twins)).toEqual(["We broke one reply in a good conversation. Caught 2 of 3.", "We could only build 3 of the 6 we wanted."]);
   });
   it("never says stable or uses %", () => {
     for (const c of cards) for (const f of Object.values(cardLines)) {
@@ -55,7 +55,7 @@ describe("cards", () => {
       if (s) expect(s).not.toMatch(/stable|%/i);
     }
   });
-  it("words verdicts", () => { expect(verdictWord("na")).toBe("DOESN'T APPLY"); expect(verdictWord("fail")).toBe("FAIL"); });
+  it("words verdicts", () => { expect(verdictWord("na")).toBe("N/A"); expect(verdictWord("fail")).toBe("FAIL"); });
 });
 
 describe("run state", () => {

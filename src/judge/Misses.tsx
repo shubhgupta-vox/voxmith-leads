@@ -87,6 +87,7 @@ function Group({ title, items, c, convs, l, focus }: { title: string; items: Mis
   return (
     <div className="space-y-2">
       <p className={eyebrow}>{title} ({items.length})</p>
+      {items.some((m) => m.expected === "na") && <p className={`text-sm ${muted}`}>{REPORT.naHint}</p>}
       <ol className="space-y-2">{shown.map((m) => <Row key={m.conv} c={c} m={m} conv={convs[m.conv]} l={l} open={open.has(m.conv)} onToggle={() => toggle(m.conv)} />)}</ol>
       {items.length > SHOW && (
         <button type="button" onClick={() => setAll(!all)} className="min-h-11 text-sm font-semibold text-brand-dark hover:underline dark:text-brand-200">
@@ -122,9 +123,10 @@ export default function Misses({ c, convs, l, focus }: { c: Card; convs: Record<
       {c.disputed.length > 0 && (
         <div className="space-y-2 text-sm">
           <p className="font-semibold text-ink dark:text-slate-100">{REPORT.disputed(c.disputed.length)}</p>
+          <p className={muted}>{REPORT.disputedNote}</p>
           <ul className={`space-y-1 ${muted}`}>
             {c.disputed.map((d) => (
-              <li key={d.conv}><span className="font-mono text-xs">{d.conv}</span>: first labeller said {verdictWord(d.generator)}, second said {verdictWord(d.checker)}, your judge said {verdictWord(d.verdict)}.</li>
+              <li key={d.conv}><span className="font-mono text-xs">{d.conv}</span>: {REPORT.disputedRow(verdictWord(d.generator), verdictWord(d.checker), verdictWord(d.verdict))}</li>
             ))}
           </ul>
         </div>

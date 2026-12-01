@@ -14,13 +14,14 @@ const spread = (r: Range) => {
 };
 
 /** One number with its bar and plain sentence. `r` carries the honest range when there is one. */
-function Metric({ label, x, n, r, tone, line, sub }: { label: string; x: number; n: number; r: { x: number; n: number; lo?: number; hi?: number; enough?: boolean }; tone: "brand" | "red" | "amber"; line: string; sub: (string | null)[] }) {
+function Metric({ label, ask, x, n, r, tone, line, sub }: { label: string; ask: string; x: number; n: number; r: { x: number; n: number; lo?: number; hi?: number; enough?: boolean }; tone: "brand" | "red" | "amber"; line: string; sub: (string | null)[] }) {
   return (
     <div className="space-y-2">
       <div className="flex items-baseline justify-between gap-2">
         <dt className={eyebrow}>{label}</dt>
         <span aria-hidden="true" className="text-2xl font-semibold tabular-nums tracking-tight">{n ? x : "–"}<span className="text-base font-medium text-slate-400">{n ? `/${n}` : ""}</span></span>
       </div>
+      <p className={`text-xs ${muted}`}>{ask}</p>
       <ScoreBar r={r} tone={tone} />
       <dd className="space-y-0.5 text-sm">
         <p>{line}</p>
@@ -54,16 +55,17 @@ export default function JudgeCard({ c, view, convs, token, onView, l, focus }: {
         {view.grid && <div className="hidden max-w-[50%] lg:block"><CellStrip codes={rowCodes(view.grid, c.id, true)} size="size-2" glyphs={false} /></div>}
       </div>
       <dl className="grid gap-6 px-5 py-5 sm:grid-cols-3">
-        <Metric label={REPORT.catches} x={c.catch.x} n={c.catch.n} r={c.catch} tone="brand" line={cardLines.catches(c)}
+        <Metric label={REPORT.catches} ask={REPORT.catchesAsk} x={c.catch.x} n={c.catch.n} r={c.catch} tone="brand" line={cardLines.catches(c)}
           sub={[cardLines.catchReason(c), spread(c.catch), cardLines.majority(c)]} />
-        <Metric label={REPORT.falseAlarms} x={c.false_alarms.x} n={c.false_alarms.n} r={c.false_alarms} tone={fa} line={cardLines.falseAlarms(c)}
+        <Metric label={REPORT.falseAlarms} ask={REPORT.falseAlarmsAsk} x={c.false_alarms.x} n={c.false_alarms.n} r={c.false_alarms} tone={fa} line={cardLines.falseAlarms(c)}
           sub={[spread(c.false_alarms)]} />
-        <Metric label={REPORT.flipsShort} x={c.flips.x} n={c.flips.n} r={c.flips} tone="amber" line={cardLines.flips(c)}
+        <Metric label={REPORT.flipsShort} ask={REPORT.flipsAsk} x={c.flips.x} n={c.flips.n} r={c.flips} tone="amber" line={cardLines.flips(c)}
           sub={[nv && `${REPORT.noVerdict}: ${nv}`]} />
       </dl>
       <div className="space-y-1 border-t border-slate-100 px-5 py-4 text-sm dark:border-slate-800">
         <p className={eyebrow}>{REPORT.twins}</p>
-        {twinLines(c.twins).map((t, i) => <p key={t} className={i % 2 ? muted : ""}>{t}</p>)}
+        <p className={`text-xs ${muted}`}>{REPORT.twinsAsk}</p>
+        {twinLines(c.twins).map((t) => <p key={t}>{t}</p>)}
         {ours && <p className={muted}>{ours}</p>}
       </div>
       {tabs.length > 0 && (
