@@ -37,13 +37,12 @@ export function messageFor(status: number, body: unknown): string {
   return FALLBACK[status] ?? "Something went wrong on our side. Please try again in a moment.";
 }
 
-async function req<T>(path: string, method: string, body?: unknown, auth = true): Promise<T> {
-  const headers: Record<string, string> = {};
-  if (body !== undefined) headers["Content-Type"] = "application/json";
-  if (auth) headers["X-Lead-Token"] = getToken() ?? "";
+/** JSON fetch with the site's error handling: network failure and non-2xx become an ApiError with a human message. */
+export async function request<T>(url: string, method: string, body?: unknown, headers: Record<string, string> = {}): Promise<T> {
+  if (body !== undefined) headers = { ...headers, "Content-Type": "application/json" };
   let res: Response;
   try {
-    res = await fetch(BASE + path, { method, headers, body: body === undefined ? undefined : JSON.stringify(body) });
+    res = await fetch(url, { method, headers, body: body === undefined ? undefined : JSON.stringify(body) });
   } catch {
     throw new ApiError(0, "Can't reach the server. Check your connection and try again.");
   }
@@ -52,6 +51,9 @@ async function req<T>(path: string, method: string, body?: unknown, auth = true)
   if (!res.ok) throw new ApiError(res.status, messageFor(res.status, data));
   return data as T;
 }
+
+const req = <T>(path: string, method: string, body?: unknown, auth = true) =>
+  request<T>(BASE + path, method, body, auth ? { "X-Lead-Token": getToken() ?? "" } : {});
 
 export type BoardAgent = "all" | "claude" | "codex";
 export type BoardRow = {
