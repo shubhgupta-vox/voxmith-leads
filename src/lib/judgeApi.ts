@@ -1,4 +1,4 @@
-// Judge the Judge API client (contract: /public/judge). Errors are ApiError with the server's sentence.
+// Evals for Evals API client (contract: /public/judge). Errors are ApiError with the server's sentence.
 import { request } from "./api";
 import { API_BASE } from "./config";
 

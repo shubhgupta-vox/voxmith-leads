@@ -25,7 +25,7 @@ body { @apply bg-white text-ink antialiased dark:bg-slate-950 dark:text-slate-10
   .fade-in { animation: fade-in 0.3s ease-out both; }
   @keyframes fade-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
   .bar { transition: width 0.5s cubic-bezier(.2,.8,.2,1); }
-  /* Judge the Judge: grid cells fill in once (hero, live run). */
+  /* Evals for Evals: grid cells fill in once (hero, live run). */
   .pop-in { animation: pop-in 0.3s ease-out both; }
   @keyframes pop-in { from { opacity: 0; transform: scale(0.5); } to { opacity: 1; transform: none; } }
   .lift { transition: transform 0.15s ease-out, box-shadow 0.15s ease-out; }

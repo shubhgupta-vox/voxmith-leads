@@ -1,4 +1,4 @@
-// Small pieces shared by the Judge the Judge screens (light + dark).
+// Small pieces shared by the Evals for Evals screens (light + dark).
 import { type ReactNode, useEffect } from "react";
 import { APP_URL, BOOK_URL, REPORT } from "../data/judgeCopy";
 import type { Code, Turn } from "../lib/judgeApi";

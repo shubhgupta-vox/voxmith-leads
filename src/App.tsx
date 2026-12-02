@@ -47,7 +47,7 @@ function Public() {
         <div className={`mx-auto flex ${wide} items-center gap-2 px-4 py-3 sm:gap-4`}>
           <Link to="/" aria-label="VoxMith home" className="shrink-0"><img src="/brand/wordmark.png" alt="VoxMith" width={185} height={28} className="h-5 w-auto sm:h-7 dark:hidden" /><img src="/brand/wordmark-white.png" alt="VoxMith" width={185} height={28} className="hidden h-5 w-auto sm:h-7 dark:block" /></Link>
           <nav aria-label="Free tools" className="ml-auto flex min-w-0 flex-wrap justify-end gap-0.5 text-[13px] sm:gap-1 sm:text-sm">
-            {[["Free analysis", "/analyze", "Analysis"], ["Burn", "/burn", "Burn"], ["Groundhog", "/groundhog", "Groundhog"], ["Judge the Judge", "/judge", "Judges"]].map(([label, to, short]) => (
+            {[["Free analysis", "/analyze", "Analysis"], ["Burn", "/burn", "Burn"], ["Groundhog", "/groundhog", "Groundhog"], ["Evals for Evals", "/judge", "Evals"]].map(([label, to, short]) => (
               <NavLink key={to} to={to} aria-label={label} className={({ isActive }) => `whitespace-nowrap rounded px-1.5 py-1.5 font-medium sm:px-2 ${isActive ? "bg-brand-50 text-brand-dark dark:bg-brand/20 dark:text-brand-200" : "text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"}`}><span className="sm:hidden">{short}</span><span className="hidden sm:inline">{label}</span></NavLink>
             ))}
           </nav>
@@ -72,7 +72,7 @@ function Public() {
       <footer className="border-t border-slate-200 py-5 dark:border-slate-800">
         <div className={`mx-auto flex ${wide} items-center justify-center gap-2 px-4 text-sm text-slate-600 dark:text-slate-400`}>
           <img src="/brand/mark.png" alt="" width={22} height={20} className="h-5 w-auto dark:hidden" /><img src="/brand/mark-white.png" alt="" width={22} height={20} className="hidden h-5 w-auto dark:block" />
-          VoxMith: free tools for teams that build agents
+          VoxMith: tools for teams that build agents
         </div>
       </footer>
     </div>

@@ -21,7 +21,7 @@ export default function Example() {
     fetch(`/judge/examples/${encodeURIComponent(id)}.json`).then((r) => { if (!r.ok) throw new Error(); return r.json(); }).then(setView, () => setErr(true));
   }, [id]);
   const pack = packs.find((p) => p.id === id);
-  useTitle(pack ? `Example: ${pack.title} · Judge the Judge` : "Example report · Judge the Judge");
+  useTitle(pack ? `Example: ${pack.title} · Evals for Evals` : "Example report · Evals for Evals");
 
   return (
     <div className="fade-in pb-24 sm:pb-0">
