@@ -3,7 +3,7 @@ import { type ReactNode, useRef, useState } from "react";
 import { Button } from "./ui";
 import { APP_URL, CONTACT_EMAIL } from "../data/groundhogCopy";
 
-export const chip = "rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[0.85em] text-ink";
+export const chip = "rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[0.85em] text-ink dark:bg-slate-800 dark:text-slate-100";
 
 export function useCopy(text: string) {
   const [done, setDone] = useState(false);
@@ -45,12 +45,12 @@ export function CopyLine({ cmd }: { cmd: string }) {
 
 export function Fold({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <details className="group border-b border-slate-200">
-      <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 py-3 font-semibold text-ink [&::-webkit-details-marker]:hidden">
+    <details className="group border-b border-slate-200 dark:border-slate-700">
+      <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 py-3 font-semibold text-ink dark:text-slate-100 [&::-webkit-details-marker]:hidden">
         {title}
         <svg aria-hidden="true" viewBox="0 0 20 20" className="size-5 shrink-0 text-slate-400 transition-transform group-open:rotate-180"><path fill="currentColor" d="M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4Z" /></svg>
       </summary>
-      <div className="space-y-4 pb-5 text-sm text-slate-700">{children}</div>
+      <div className="space-y-4 pb-5 text-sm text-slate-700 dark:text-slate-300">{children}</div>
     </details>
   );
 }

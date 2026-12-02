@@ -1,4 +1,6 @@
 @import "tailwindcss";
+/* Dark mode is scoped: only the /judge pages put .dark on <html> (see App.tsx). */
+@custom-variant dark (&:where(.dark, .dark *));
 
 /* Brand: blue #026CFE (buttons, bars, focus; white text on it is 4.6:1), navy #13222C (text, dark sections).
    brand-dark (#0258d6) is for links and hover: it passes AA for small text on white. */
@@ -13,13 +15,22 @@
   --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
-body { @apply bg-white text-ink antialiased; }
+body { @apply bg-white text-ink antialiased dark:bg-slate-950 dark:text-slate-100; }
+.dark { color-scheme: dark; }
 :focus-visible { outline: 3px solid #026cfe; outline-offset: 2px; border-radius: 4px; }
 /* On dark sections the blue ring would vanish: use a light one. */
-.on-dark :focus-visible { outline-color: #b8d4ff; }
+.on-dark :focus-visible, .dark :focus-visible { outline-color: #b8d4ff; }
 
 @media (prefers-reduced-motion: no-preference) {
   .fade-in { animation: fade-in 0.3s ease-out both; }
   @keyframes fade-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-  .bar { transition: width 0.2s ease-out; }
+  .bar { transition: width 0.5s cubic-bezier(.2,.8,.2,1); }
+  /* Judge the Judge: grid cells fill in once (hero, live run). */
+  .pop-in { animation: pop-in 0.3s ease-out both; }
+  @keyframes pop-in { from { opacity: 0; transform: scale(0.5); } to { opacity: 1; transform: none; } }
+  .lift { transition: transform 0.15s ease-out, box-shadow 0.15s ease-out; }
+  .lift:hover { transform: translateY(-2px); }
 }
+/* Horizontal chip rows scroll inside themselves; hide the bar, keep it scrollable. */
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }

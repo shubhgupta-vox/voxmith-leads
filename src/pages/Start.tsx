@@ -128,7 +128,8 @@ export default function Start() {
     <div className="fade-in space-y-4">
       <h1 className="text-2xl font-bold">Confirm your email</h1>
       <p className="text-sm text-slate-600">{done} {done === 1 ? "conversation" : "conversations"} uploaded.</p>
-      <CodeForm email={form.email.trim()} onVerified={() => { clearToken(); setStep("done"); }} />
+      <CodeForm email={form.email.trim()} note="We only start analysing after you confirm your email." submitLabel="Confirm email"
+        verify={api.verify} resend={api.resend} onVerified={() => { clearToken(); setStep("done"); }} />
     </div>
   );
 

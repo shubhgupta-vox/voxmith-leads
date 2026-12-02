@@ -8,6 +8,13 @@ const BOOK_URL = "https://calendly.com/manvendra-singh-voxmith/30min";
 
 const TOOLS: { to: string; tag: string; title: string; body: string; cta: string }[] = [
   {
+    to: "/judge",
+    tag: "Free test",
+    title: "Judge the Judge: who checks the judges grading your conversations?",
+    body: "Paste your judge prompts. We write test conversations with known answers, run your judges on them 3 times, and show what they miss, with prompt fixes you can re-test. Free, about 5 minutes.",
+    cta: "Test my judges",
+  },
+  {
     to: "/burn",
     tag: "Claude Code skill",
     title: "Burn: what did your coding agent's failures cost you?",
@@ -66,7 +73,7 @@ export default function Home() {
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
             {TOOLS.map((t) => (
-              <Link key={t.to} to={t.to} className="group flex flex-col rounded-xl border border-slate-200 p-5 shadow-sm transition-shadow hover:border-brand hover:shadow-md sm:first:col-span-2">
+              <Link key={t.to} to={t.to} className="group flex flex-col rounded-xl border border-slate-200 p-5 shadow-sm transition-shadow hover:border-brand hover:shadow-md sm:first:col-span-2 sm:last:col-span-2">
                 <span className="self-start rounded bg-brand-50 px-2 py-0.5 text-xs font-semibold uppercase tracking-wide text-brand-dark">{t.tag}</span>
                 <h3 className="mt-3 text-lg font-semibold leading-snug">{t.title}</h3>
                 <p className="mt-2 flex-1 text-sm text-slate-700">{t.body}</p>

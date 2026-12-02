@@ -1,0 +1,50 @@
+[
+ {
+  "id": "support",
+  "title": "Support chat: refund, tone, escalation",
+  "judges": 3,
+  "model": "gpt-oss-120b"
+ },
+ {
+  "id": "ecommerce",
+  "title": "E-commerce: order status accuracy",
+  "judges": 1,
+  "model": "Qwen3 235B"
+ },
+ {
+  "id": "kb",
+  "title": "Knowledge-base answers: no made-up answers",
+  "judges": 1,
+  "model": "DeepSeek V3.2"
+ },
+ {
+  "id": "booking",
+  "title": "Booking assistant: confirms details before booking",
+  "judges": 1,
+  "model": "Claude Haiku 4.5"
+ },
+ {
+  "id": "sales",
+  "title": "Sales assistant: no false promises, qualification",
+  "judges": 2,
+  "model": "gpt-oss-120b"
+ },
+ {
+  "id": "voice-identity",
+  "title": "Voice agent: identity check before account details",
+  "judges": 1,
+  "model": "Kimi K2.5"
+ },
+ {
+  "id": "vague",
+  "title": "A vague judge: 'Was the agent helpful?'",
+  "judges": 1,
+  "model": "gpt-oss-20b"
+ },
+ {
+  "id": "empathy-score",
+  "title": "Score scale: empathy 1-5, pass at 4",
+  "judges": 1,
+  "model": "Amazon Nova Pro"
+ }
+]
