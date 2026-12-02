@@ -93,7 +93,7 @@ export function SharedPage() {
   useEffect(() => {
     judgeApi.shared(id).then(setS, (x: unknown) => setErr(x instanceof ApiError ? x.message : "Couldn't load this page."));
   }, [id]);
-  useTitle("Judge check results · Judge the Judge");
+  useTitle("Judge check results · Evals for Evals");
   return (
     <div className={`fade-in ${frame} space-y-8 py-12`}>
       <div className="space-y-2">

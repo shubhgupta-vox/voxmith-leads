@@ -117,7 +117,7 @@ export default function Judge() {
   const [sent, setSent] = useState<string | null>(null);
   const [err, setErr] = useState<string | null>(null);
 
-  useTitle("Judge the Judge · VoxMith");
+  useTitle("Evals for Evals · VoxMith");
   useEffect(() => { judgeApi.config().then(setCfg, (x: unknown) => setCfgErr(x instanceof ApiError ? x.message : "Couldn't load. Please refresh.")); }, []);
 
   const max = cfg?.max_judges ?? 5;
@@ -206,7 +206,7 @@ export function JudgeRun() {
   }, [token, view, err, deleted]);
 
   const gone = err && [403, 404, 410].includes(err.status);
-  useTitle(view?.status === "done" ? "Your judge report · Judge the Judge" : "Your judge test · Judge the Judge");
+  useTitle(view?.status === "done" ? "Your judge report · Evals for Evals" : "Your judge test · Evals for Evals");
   const done = view?.status === "done";
   return (
     <div className={`fade-in ${frame} space-y-8 py-10`}>

@@ -1,11 +1,11 @@
-// Every Judge the Judge sentence in one place. Plain words: no "AI", "conversations" not "calls", no stats jargon outside HOW.
+// Every Evals for Evals sentence in one place. Plain words: no "AI", "conversations" not "calls", no stats jargon outside HOW.
 import type { Card, Judge, Twin } from "../lib/judgeApi";
 
 export const BOOK_URL = "https://calendly.com/manvendra-singh-voxmith/30min";
 export const APP_URL = "https://app.voxmith.com";
 
 export const HERO = {
-  kicker: "Judge the Judge · free",
+  kicker: "Evals for Evals · free",
   lead: "Your judges grade your conversations.",
   title: "Who checks the judges?",
   sub: "Paste the prompts that grade your conversations. We write about 40 test conversations with known answers, run your judges on them 3 times, and show exactly what they miss.",
@@ -43,8 +43,8 @@ export const PASTE = {
   agent: "What does your agent do? (optional)",
   agentHint: "One line, for example “Answers questions about orders for an online shop.”",
   kind: "Conversation type",
-  chat: "Chat",
-  voice: "Voice transcript",
+  chat: "Chat agent",
+  voice: "Voice agent",
   voiceHint: "Voice adds speech-to-text noise and interruptions to the test conversations.",
   sample: "Paste a sample",
   placeholder: "You are reviewing a support conversation. FAIL if the agent promises a refund without checking the order…",

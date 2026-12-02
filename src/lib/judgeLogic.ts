@@ -1,4 +1,4 @@
-// Pure helpers for Judge the Judge (tested in judgeLogic.test.ts).
+// Pure helpers for Evals for Evals (tested in judgeLogic.test.ts).
 import type { Card, Code, Grid, Model, NotYet, RunView, Status, Turn, Verdict } from "./judgeApi";
 
 /** Wilson bounds (0-1) as whole conversations: "likely between lo and hi of n". */

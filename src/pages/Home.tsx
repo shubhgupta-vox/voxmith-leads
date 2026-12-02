@@ -10,7 +10,7 @@ const TOOLS: { to: string; tag: string; title: string; body: string; cta: string
   {
     to: "/judge",
     tag: "Free test",
-    title: "Judge the Judge: who checks the judges grading your conversations?",
+    title: "Evals for Evals: who checks the judges grading your conversations?",
     body: "Paste your judge prompts. We write test conversations with known answers, run your judges on them 3 times, and show what they miss, with prompt fixes you can re-test. Free, about 5 minutes.",
     cta: "Test my judges",
   },
